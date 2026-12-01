@@ -1,0 +1,16 @@
+.special_letter_header{
+    display: inline-block;
+    color: var(--accent);
+    transform: scaleX(-1);
+}
+
+.mode{
+    display: flex;
+    justify-content: flex-end;
+    margin: 2rem;
+}
+
+.header{
+    display: flex;
+    justify-content: center;
+}

@@ -1,0 +1,164 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+/* Standard: mörkt läge */
+:root {
+    color-scheme: dark;
+
+    --bg: #090B1A;
+    --surface: #21104A;
+    --surface-muted: #21104A;
+    --text: #F5F0FF;
+    --muted: #B58AFF;
+    --border: #713BCE;
+
+    --primary: #713BCE;
+    --primary-hover: #B58AFF;
+    --primary-contrast: #F5F0FF;
+
+    --accent: #B58AFF;
+    --accent-contrast: #090B1A;
+
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    --font-body: "Nunito Sans", sans-serif;
+    --font-heading: "Josefin Sans", sans-serif;
+}
+
+/* Ljust läge */
+:root:has(#lage-light:checked) {
+    color-scheme: light;
+
+    --bg: #F5F0FF;
+    --surface: #FFFFFF;
+    --surface-muted: #EAE0FF;
+    --text: #21104A;
+    --muted: #713BCE;
+    --border: #D4C0FF;
+
+    --primary: #713BCE;
+    --primary-hover: #5427A8;
+    --primary-contrast: #FFFFFF;
+
+    --accent: #713BCE;
+    --accent-contrast: #FFFFFF;
+
+    --shadow: 0 18px 48px rgba(33, 16, 74, 0.14);
+}
+
+/* Mörkt läge */
+:root:has(#lage-dark:checked) {
+    color-scheme: dark;
+
+    --bg: #090B1A;
+    --surface: #21104A;
+    --surface-muted: #21104A;
+    --text: #F5F0FF;
+    --muted: #B58AFF;
+    --border: #713BCE;
+
+    --primary: #713BCE;
+    --primary-hover: #B58AFF;
+    --primary-contrast: #F5F0FF;
+
+    --accent: #B58AFF;
+    --accent-contrast: #090B1A;
+
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+}
+
+/* Systemläge: följ enhetens inställning */
+@media (prefers-color-scheme: light) {
+    :root:not(:has(#lage-light:checked)):not(:has(#lage-dark:checked)) {
+        color-scheme: light;
+
+        --bg: #F5F0FF;
+        --surface: #FFFFFF;
+        --surface-muted: #EAE0FF;
+        --text: #21104A;
+        --muted: #713BCE;
+        --border: #D4C0FF;
+
+        --primary: #713BCE;
+        --primary-hover: #5427A8;
+        --primary-contrast: #FFFFFF;
+
+        --accent: #713BCE;
+        --accent-contrast: #FFFFFF;
+
+        --shadow: 0 18px 48px rgba(33, 16, 74, 0.14);
+    }
+}
+
+/* Grundläggande sidutseende */
+html,
+body {
+    color-scheme: var(--color-scheme);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--font-body);
+    transition: background 0.25s, color 0.25s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    font-family: var(--font-heading);
+}
+
+a {
+    color: var(--primary);
+}
+
+/* Temaväljaren */
+.lage-val {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.lage-val input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lage-val label {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 40px;
+    border-radius: 999px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.lage-val svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lage-val input:checked + label {
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.lage-val input:focus-visible + label {
+    outline: 3px solid var(--accent);
+}
+
