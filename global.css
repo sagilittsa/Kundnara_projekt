@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap');
 
 /* Standard: mörkt läge */
@@ -30,7 +29,7 @@
 }
 
 /* Ljust läge */
-:root:has(#lage-light:checked) {
+:root[data-theme="light"] {
     color-scheme: light;
 
     --bg: #F5F0FF;
@@ -50,56 +49,7 @@
     --shadow: 0 18px 48px rgba(33, 16, 74, 0.14);
 }
 
-/* Mörkt läge */
-:root:has(#lage-dark:checked) {
-    color-scheme: dark;
-
-    --bg: #090B1A;
-    --surface: #21104A;
-    --surface-muted: #21104A;
-    --text: #F5F0FF;
-    --muted: #B58AFF;
-    --border: #713BCE;
-
-    --primary: #713BCE;
-    --primary-hover: #B58AFF;
-    --primary-contrast: #F5F0FF;
-
-    --accent: #B58AFF;
-    --accent-contrast: #090B1A;
-
-    --shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
-}
-
-/* Systemläge: följ enhetens inställning */
-@media (prefers-color-scheme: light) {
-    :root:not(:has(#lage-light:checked)):not(:has(#lage-dark:checked)) {
-        color-scheme: light;
-
-        --bg: #F5F0FF;
-        --surface: #FFFFFF;
-        --surface-muted: #EAE0FF;
-        --text: #21104A;
-        --muted: #713BCE;
-        --border: #D4C0FF;
-
-        --primary: #713BCE;
-        --primary-hover: #5427A8;
-        --primary-contrast: #FFFFFF;
-
-        --accent: #713BCE;
-        --accent-contrast: #FFFFFF;
-
-        --shadow: 0 18px 48px rgba(33, 16, 74, 0.14);
-    }
-}
-
 /* Grundläggande sidutseende */
-html,
-body {
-    color-scheme: var(--color-scheme);
-}
-
 body {
     margin: 0;
     color: var(--text);
@@ -117,33 +67,35 @@ a {
     color: var(--primary);
 }
 
-/* Temaväljaren */
-.lage-val {
-    display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-}
-
-.lage-val input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.lage-val label {
+/* Ikonknappar: länkar och knappar med samma storlek och utseende */
+.ikon-knapp {
     display: grid;
     place-items: center;
     width: 44px;
-    height: 40px;
+    height: 44px;
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--muted);
     cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
 }
 
-.lage-val svg {
+.ikon-knapp:hover {
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.ikon-knapp:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.ikon-knapp svg {
+    grid-area: 1 / 1;
     width: 22px;
     height: 22px;
     fill: none;
@@ -153,12 +105,8 @@ a {
     stroke-linejoin: round;
 }
 
-.lage-val input:checked + label {
-    background: var(--primary);
-    color: var(--primary-contrast);
-}
+/* Sol/måne: visa bara en i taget */
+.ikon-mane { display: none; }
 
-.lage-val input:focus-visible + label {
-    outline: 3px solid var(--accent);
-}
-
+:root[data-theme="light"] .ikon-sol  { display: none; }
+:root[data-theme="light"] .ikon-mane { display: block; }
