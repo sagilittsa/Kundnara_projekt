@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Purple</title>
+
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    
+
+    <nav class="header">
+        <div class="navigate_side" id="meny">
+            <a class="style_navigation_side" href="shop.html">Shop</a>
+            <a class="style_navigation_side" href="facts.html">Facts</a>
+            <a class="style_navigation_side" href="info.html">Info</a>
+        </div>
+
+        <div class="logo-wrapper">
+            <a href="main.html" class="logo">
+                A<span class="special_letter_header">N</span>TI-MATT<span class="special_letter_header">E</span>R
+            </a>
+        </div>
+
+        <button type="button" class="ikon-knapp hamburger" id="hamburger"
+                aria-label="Meny" aria-expanded="false" aria-controls="meny">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+
+        <div class="ikon-grupp">
+            <!-- Kundvagn -->
+            <a href="" class="ikon-knapp" aria-label="Kundvagn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                    <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/>
+                </svg>
+            </a>
+
+            <!-- Profil -->
+            <a href="" class="ikon-knapp" aria-label="Mitt konto">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                </svg>
+            </a>
+
+            <!-- Ljust/mörkt läge -->
+            <button type="button" class="ikon-knapp" id="lage-knapp" aria-label="Byt färgläge">
+                <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+</body>
+</html>
